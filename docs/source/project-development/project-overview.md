@@ -4,7 +4,6 @@ author: Jia Jun Li
 
 # Project Overview
 
----
 ## Background and Motivation
 Vision-based formation flight requires an unmanned aircraft to observe other aircraft through onboard cameras and use those observations to support relative positioning and coordinated flight. Testing these behaviors exclusively in the real world can be costly and carries operational risk, particularly when multiple aircraft must fly near one another.
 Simulation offers a repeatable setting for developing perception and formation-flight software before flight testing. However, differences between simulated and real-world imagery, aircraft dynamics, and environmental conditions can affect how well algorithms transfer to real aircraft. The UAV-E Simulator aims to reduce this sim-to-real gap, with particular attention to the factors that influence camera-based tracking and formation behavior.

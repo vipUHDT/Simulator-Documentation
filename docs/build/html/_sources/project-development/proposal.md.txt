@@ -3,7 +3,6 @@ author: Jia Jun Li
 ---
 
 # Development Proposal
----
 
 ## Proposed Approach
 The UAV-E Simulator will integrate an existing simulation stack to support **vision-based fixed-wing formation flight**. Simulator selection will be driven by the ability to run multiple aircraft, generate usable camera imagery of other vehicles, interface with perception and flight-control software, and represent the dynamics and environmental effects relevant to formation keeping.
