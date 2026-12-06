@@ -11,7 +11,8 @@ The website is built using **[Sphinx](https://www.sphinx-doc.org/)**. Pages are 
 ```text
 Simulator-Documentation-main/
 ├── README.md                     # This contributor guide
-├── requirements.txt              # Python dependencies for documentation
+├── pyproject.toml                # Python dependencies for documentation
+├── uv.lock                       # Exact locked dependency versions (used by uv)
 ├── .gitignore                    # Local/generated files excluded from Git
 └── docs/
     ├── Makefile                  # Sphinx build commands on Linux/macOS
@@ -33,7 +34,7 @@ Some sections are still works in progress. Add information as it is tested and v
 
 ## 2. First-time setup
 
-You need **Python 3**, **Git**, and a terminal. The commands below are run from the **repository root**, unless otherwise noted.
+You need **Python 3.10 or newer**, **Git**, and a terminal. The commands below are run from the **repository root**, unless otherwise noted.
 
 ### Clone the repository
 
@@ -44,14 +45,31 @@ cd <REPOSITORY_DIRECTORY>
 
 Replace the placeholders with the actual repository URL and its local directory name.
 
-### Create a Python virtual environment (recommended)
+### Install the dependencies
+
+Dependencies are declared in `pyproject.toml`. Use **either** of the two methods below.
+
+#### Option A: uv (recommended)
+
+[uv](https://docs.astral.sh/uv/) creates the `.venv` virtual environment and installs the exact versions recorded in `uv.lock`. It can also download a suitable Python version if needed. After [installing uv](https://docs.astral.sh/uv/getting-started/installation/), run:
+
+```bash
+uv sync
+```
+
+Run `uv sync` again whenever `pyproject.toml` or `uv.lock` changes (for example, after pulling from `main`). With uv, prefix commands with `uv run` (e.g. `uv run python -m sphinx ...`) instead of activating the environment, or activate `.venv` as shown in Option B.
+
+#### Option B: pip and a virtual environment
+
+This installs the latest compatible versions instead of the locked ones.
 
 **Windows PowerShell:**
 
 ```powershell
 py -m venv .venv
 .\.venv\Scripts\Activate.ps1
-python -m pip install -r requirements.txt
+python -m pip install --upgrade pip
+python -m pip install .
 ```
 
 **Linux / macOS:**
@@ -59,7 +77,8 @@ python -m pip install -r requirements.txt
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
-python -m pip install -r requirements.txt
+python -m pip install --upgrade pip
+python -m pip install .
 ```
 
 If your shell blocks activation, you can invoke the virtual environment's Python directly or consult your organization's shell policy. Avoid modifying system-wide Python packages just to build the docs.
@@ -71,8 +90,14 @@ Run the following commands from the repository root.
 **All platforms (recommended):**
 
 ```bash
+# With uv (no activation needed)
+uv run python -m sphinx -b html docs/source docs/build/html
+
+# With an activated virtual environment
 python -m sphinx -b html docs/source docs/build/html
 ```
+
+The alternatives below require an activated virtual environment (or prefix `make` with `uv run`).
 
 **Alternative: Linux / macOS:**
 
@@ -93,6 +118,8 @@ Then open `docs/build/html/index.html` in a browser. The `docs/build/` folder is
 To check for broken documentation references and other warnings, run from the repository root:
 
 ```bash
+uv run python -m sphinx -b html -n -W --keep-going docs/source docs/build/html
+# or, with an activated virtual environment:
 python -m sphinx -b html -n -W --keep-going docs/source docs/build/html
 ```
 
@@ -223,7 +250,8 @@ Choose a short, descriptive branch name, such as `docs/simulator-comparison` or 
 ### Make changes, preview, and commit
 
 ```bash
-# After editing docs/source/... and rebuilding:
+# After editing docs/source/... and rebuilding
+# (prefix with `uv run` if your environment is not activated):
 python -m sphinx -b html -n -W --keep-going docs/source docs/build/html
 
 git status
@@ -253,10 +281,10 @@ Coordinate when editing shared files such as `docs/source/index.md`, section-lev
 | Page content | `docs/source/**/*.md` |
 | Project name, extensions, theme, logo, favicon | `docs/source/conf.py` |
 | Images and other static assets | `docs/source/_static/` |
-| Python documentation dependencies | `requirements.txt` |
+| Python documentation dependencies | `pyproject.toml` (and `uv.lock`) |
 | Build commands | `docs/Makefile`, `docs/make.bat` |
 
-The current Sphinx configuration uses `myst_parser`, `sphinx.ext.autodoc`, `sphinx.ext.napoleon`, `sphinx.ext.viewcode`, `sphinx_favicon`, and `sphinx_design`. The `shibuya` theme and MyST `colon_fence` feature are also enabled. When adding a new Sphinx extension, update both `docs/source/conf.py` and `requirements.txt` when a separate package is required.
+The current Sphinx configuration uses `myst_parser`, `sphinx.ext.autodoc`, `sphinx.ext.napoleon`, `sphinx.ext.viewcode`, `sphinx_favicon`, and `sphinx_design`. The `shibuya` theme and MyST `colon_fence` feature are also enabled. When adding a new Sphinx extension, update both `docs/source/conf.py` and the `dependencies` list in `pyproject.toml` when a separate package is required. With uv, `uv add <package>` updates `pyproject.toml` and `uv.lock` together; commit both files. If you edit `pyproject.toml` by hand, run `uv lock` to refresh `uv.lock`.
 
 ## 9. Page authors and automatic word counts
 

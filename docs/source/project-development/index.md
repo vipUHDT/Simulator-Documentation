@@ -14,4 +14,5 @@ This section documents the project's objectives and development proposal. Archit
 
 project-overview
 proposal
+environment-design
 ```
