@@ -4,7 +4,7 @@ author: Connor Nishimoto
 
 # Environment Design
 ## Abstract
-The simulation environment is designed to take real-world data from official sources such as USGS, NOAA, and Hawaii Statewide GIS, and create a replicated model in the simulation. This will allow our simulated missions to more closely mimic real life, while also allowing for better planning and iteration.
+The simulation environment is designed to take real-world data from official sources such as USGS, NOAA, and Hawaii Statewide GIS, to create a replicated model in the simulation. This will allow our simulated missions to more closely mimic real life, while also allowing for better planning and iteration.
 
 ## Overview
 Currently, the simulation is built on Project AirSim, so the scripts are set up so that you can automatically import the built environments into Unreal Engine using a build script. The environment is not constrained to Unreal Engine, though, as future compatibility with Isaac Sim, Unity, or other simulation platforms can be retrofitted where deemed necessary. As of **December 5, 2026**, the simulation environment is able to fully render, and the test site of Kawainui Airfield has been recreated.
