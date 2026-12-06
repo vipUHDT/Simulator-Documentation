@@ -74,7 +74,7 @@ data-aria-dark="Switch to auto color mode">
 <li class="toctree-l2"><a class="reference internal" href="../getting-started/troubleshooting.html">Troubleshooting</a></li>
 </ul>
 </li>
-<li class="toctree-l1 current"><a class="reference internal" href="index.html">Architecture</a><ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">System Architecture</a><ul class="current">
 <li class="toctree-l2"><a class="reference internal" href="overview.html">System Architecture</a></li>
 <li class="toctree-l2 current"><a class="current reference internal" href="#">Simulation Stack</a></li>
 </ul>
@@ -103,7 +103,12 @@ data-aria-dark="Switch to auto color mode">
     <button class="rside-close js-menu xl:hidden" aria-label="Close Table of Contents" type="button" aria-controls="rside" aria-expanded="false">
       <i class="i-lucide close"></i>
     </button>
-    <div class="sy-scrollbar sy-rside-inner px-6 xl:top-16 xl:sticky xl:pl-0 pt-6 pb-4"><div id="ethical-ad-placement" data-ea-publisher="readthedocs"></div></div>
+    <div class="sy-scrollbar sy-rside-inner px-6 xl:top-16 xl:sticky xl:pl-0 pt-6 pb-4"><div class="localtoc"><h3>On this page</h3><ul>
+<li><a class="reference internal" href="#software-components">Software Components</a></li>
+<li><a class="reference internal" href="#native-and-custom-components">Native and Custom Components</a></li>
+<li><a class="reference internal" href="#simulation-execution">Simulation Execution</a></li>
+</ul>
+</div><div id="ethical-ad-placement" data-ea-publisher="readthedocs"></div></div>
   </aside>
   <div class="rside-overlay js-menu" role="button" aria-label="Close Table of Contents" aria-controls="rside" aria-expanded="false"></div>
   <main class="sy-main w-full max-sm:max-w-full print:pt-6">
@@ -119,7 +124,7 @@ data-aria-dark="Switch to auto color mode">
         <span>/</span>
         <meta itemprop="position" content="1" />
       </li><li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
-        <a itemprop="item" href="index.html"><span itemprop="name">Architecture</span></a>
+        <a itemprop="item" href="index.html"><span itemprop="name">System Architecture</span></a>
         <span>/</span>
         <meta itemprop="position" content="2" />
       </li><li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
@@ -138,11 +143,65 @@ data-aria-dark="Switch to auto color mode">
   <article class="yue" role="main">
           <section id="simulation-stack">
 <h1>Simulation Stack<a class="headerlink" href="#simulation-stack" title="Link to this heading">#</a></h1>
-<p class="page-metadata">Author: Unknown  |  Word Count: 15</p>
-<div class="admonition note">
-<p class="admonition-title">Note</p>
-<p>This page is a placeholder. Content will be added as the project progresses.</p>
+<p class="page-metadata">Author: Jia Jun Li  |  Word Count: 491</p>
+<p>The UHDT Simulator combines multiple software frameworks to simulate a fixed wing mission. Each component is responsible for a specific function which includes, flight control, aircraft dyanmics, sensor simulation, and environment visualization.</p>
+<section id="software-components">
+<h2>Software Components<a class="headerlink" href="#software-components" title="Link to this heading">#</a></h2>
+<figure class="align-center">
+<a class="reference internal image-reference" href="../_images/Sim_Multi-UAV_Architecture.png"><img alt="../_images/Sim_Multi-UAV_Architecture.png" src="../_images/Sim_Multi-UAV_Architecture.png" style="width: 100%;" />
+</a>
+</figure>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Component</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>Project AirSim</strong></p></td>
+<td><p>Core simulation framework that manages simulated vehicles, sensors, physics integration, and communication between components.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Unreal Engine 5</strong></p></td>
+<td><p>Provides the 3D environment, aircraft visualization, and rendering capabilities for perception sensors.</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>JSBSim</strong></p></td>
+<td><p>Flight dynamics model that calculates aircraft motion based on aerodynamic forces, moments, propulsion, and actuator inputs.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>ArduPlane SITL</strong></p></td>
+<td><p>Runs the ArduPilot fixed-wing flight controller in software, generating control outputs from simulated sensor measurements.</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>ArduPlane API</strong></p></td>
+<td><p>Custom built integration interface connecting ArduPlane SITL to Project AirSim and its simulated aircraft.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Python Client</strong></p></td>
+<td><p>Connects to the Project AirSim server, loads the simulation configurations, and manages simulation execution clocks.</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>MAVProxy</strong></p></td>
+<td><p>Ground control interface similar to Mission Planner used to communicate with and control ArduPlane SITL through MAVLink.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>ROS 2 Bridge</strong></p></td>
+<td><p>Provides an interface for connecting the simulator to ROS 2 applications and autonomy software.</p></td>
+</tr>
+</tbody>
+</table>
 </div>
+</section>
+<section id="native-and-custom-components">
+<h2>Native and Custom Components<a class="headerlink" href="#native-and-custom-components" title="Link to this heading">#</a></h2>
+<p>Project AirSim provides an excellent coverage of prebuilt simulation capabilities, which was a major factor in its selection into the candidates analyzed. These include its core simulation framework, Unreal Engine integration, JSBSim flight dynamics integration, configurable sensors, and client APIs.</p>
+<p>The simulator subsystem has extended this framework to support ArduPlane SITL for fixed wing aircraft simulations. The existing X8 aircraft uses a basic flight control system configured within JSBSim, allowing for quick demonstration of fixed wing flight. However, this does not meet our requirements to use ArduPilot flight controller software.</p>
+<p>To address this limitation, we developed the custom ArduPlane API and adapted ArduPilot STIL interface to establish communication between flight controller and Project AirSim. We also configured the X8 aircraft to operate with ArduPlane SITL and integrated the required control and sensor feedback interfaces.</p>
+<p>The implementation also includes configurations and python scripts for managing multiple aircraft within a shared environment.</p>
+</section>
+<section id="simulation-execution">
+<h2>Simulation Execution<a class="headerlink" href="#simulation-execution" title="Link to this heading">#</a></h2>
+<p>The Project AirSim server hosts the simulation environment and manages the simulated aircraft. A python client connects to the server to load the scene, aicraft configurations, initialize the aircraft, and manage simulation time.</p>
+<p>The current implementation uses a steppable simulation clock, allowing the python client to advance simulation time. The python session must remain active throughout the whole simulation to continously advance aircraft dynamics and provide simulated sensor measurements to ArduPlane SITL.</p>
+<p>Each aircraft is associated with an ArduPlane SITL instance that receives simulated sensor measurements and generates flight control outputs. These outputs are applied through Project AirSim directly into the JSBSim aircraft model.</p>
+<p>During initialization, ArduPlane SITL requires continous sensor feedback before the aircraft can operate normally. Once properly initialized, ArduPlane processes the simulated sensor measurements and generates flight control outputs, which are applied to the aircraft through Project AirSim and JSBSim.</p>
+<p>This creates a continous feedback loop between the simulated flight controller and aircraft dynamics, which is explained in the following section.</p>
+</section>
 </section>
 
         </article><button class="back-to-top" type="button">
