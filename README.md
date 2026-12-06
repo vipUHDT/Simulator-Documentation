@@ -125,6 +125,33 @@ python -m sphinx -b html -n -W --keep-going docs/source docs/build/html
 
 This stricter check treats warnings as errors. It is a useful final check before opening a pull request.
 
+### Live preview with automatic rebuilding (recommended for editing)
+
+Sphinx Autobuild runs a local web server, watches for changes to the documentation source files, and automatically rebuilds and refreshes the website when changes are saved.
+
+**With uv (recommended):**
+
+```bash
+uv sync
+uv run sphinx-autobuild docs/source docs/build/html
+```
+
+`sphinx-autobuild` is a development dependency. If it has not yet been added to the project, run `uv add --dev sphinx-autobuild` once and commit the updated `pyproject.toml` and `uv.lock` files. Other contributors only need to run `uv sync`.
+
+**With an activated virtual environment (pip):**
+
+```bash
+python -m pip install sphinx-autobuild
+python -m sphinx_autobuild docs/source docs/build/html
+```
+
+Open [http://localhost:8000](http://localhost:8000) in your browser after the initial build succeeds.
+
+- Keep the terminal running while editing the documentation.
+- Edit and save files under `docs/source/`. The site will rebuild and the browser will refresh automatically.
+- Press `Ctrl+C` in the terminal to stop the server.
+- If port 8000 is already in use, add `--port 8001` to the command and open [http://localhost:8001](http://localhost:8001) instead.
+
 ## 4. Editing existing pages
 
 1. Find the relevant `.md` file under `docs/source/`.
