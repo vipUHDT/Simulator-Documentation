@@ -13,3 +13,6 @@ __pycache__/
 .idea/
 .DS_Store
 Thumbs.db
+
+# Python packaging metadata (from pip install .)
+*.egg-info/
