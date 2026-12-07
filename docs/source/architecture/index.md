@@ -23,10 +23,11 @@ A python client initializes and manages the simulation, while MAVProxy provides 
 The following sections explore each subsystem in greater detail, including the respective software components, control and sensor feedback loop, multi-UAV architecture, and communication interfaces.
 
 ```{toctree}
-:maxdepth: 3
+:maxdepth: 4
 :caption: Architecture
 
 simulation-stack
 control-sensor-feedback
 multi-uav
+communication-interface
 ```
