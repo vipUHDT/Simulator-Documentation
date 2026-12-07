@@ -27,6 +27,7 @@ extensions = [
     "sphinx_favicon",
     "sphinx_design",
     "page_metadata",
+    "word_counts",
 ]
 
 myst_enable_extensions = [
