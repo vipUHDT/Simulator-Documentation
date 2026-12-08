@@ -61,10 +61,11 @@ data-aria-dark="Switch to auto color mode">
 <li class="toctree-l1"><a class="reference internal" href="project-development/index.html">Project Development</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="project-development/project-overview.html">Project Overview</a></li>
 <li class="toctree-l2"><a class="reference internal" href="project-development/proposal.html">Development Proposal</a></li>
-<li class="toctree-l2"><a class="reference internal" href="project-development/environment-design.html">Environment Design</a></li>
 <li class="toctree-l2"><a class="reference internal" href="project-development/requirements.html">Requirements</a></li>
 <li class="toctree-l2"><a class="reference internal" href="project-development/simulator-evaluation.html">Simulator Evaluation</a></li>
 <li class="toctree-l2"><a class="reference internal" href="project-development/design-decisions.html">Design Decisions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="project-development/environment-design.html">Environment Design</a></li>
+<li class="toctree-l2"><a class="reference internal" href="project-development/arduplane-integration.html">ArduPlane SITL Integration Development</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="getting-started/index.html">Getting Started</a><ul>
@@ -171,7 +172,7 @@ data-aria-dark="Switch to auto color mode">
 <div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm sd-card-hover docutils">
 <div class="sd-card-body docutils">
 <div class="sd-card-title sd-font-weight-bold docutils">
-<svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-workflow" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 3a2 2 0 0 1 2-2h6.5a2 2 0 0 1 2 2v6.5a2 2 0 0 1-2 2H7v4.063C7 16.355 7.644 17 8.438 17H12.5v-2.5a2 2 0 0 1 2-2H21a2 2 0 0 1 2 2V21a2 2 0 0 1-2 2h-6.5a2 2 0 0 1-2-2v-2.5H8.437A2.939 2.939 0 0 1 5.5 15.562V11.5H3a2 2 0 0 1-2-2Zm2-.5a.5.5 0 0 0-.5.5v6.5a.5.5 0 0 0 .5.5h6.5a.5.5 0 0 0 .5-.5V3a.5.5 0 0 0-.5-.5ZM14.5 14a.5.5 0 0 0-.5.5V21a.5.5 0 0 0 .5.5H21a.5.5 0 0 0 .5-.5v-6.5a.5.5 0 0 0-.5-.5Z"></path></svg> System Architecture <strong>(WIP)</strong></div>
+<svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-workflow" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 3a2 2 0 0 1 2-2h6.5a2 2 0 0 1 2 2v6.5a2 2 0 0 1-2 2H7v4.063C7 16.355 7.644 17 8.438 17H12.5v-2.5a2 2 0 0 1 2-2H21a2 2 0 0 1 2 2V21a2 2 0 0 1-2 2h-6.5a2 2 0 0 1-2-2v-2.5H8.437A2.939 2.939 0 0 1 5.5 15.562V11.5H3a2 2 0 0 1-2-2Zm2-.5a.5.5 0 0 0-.5.5v6.5a.5.5 0 0 0 .5.5h6.5a.5.5 0 0 0 .5-.5V3a.5.5 0 0 0-.5-.5ZM14.5 14a.5.5 0 0 0-.5.5V21a.5.5 0 0 0 .5.5H21a.5.5 0 0 0 .5-.5v-6.5a.5.5 0 0 0-.5-.5Z"></path></svg> System Architecture</div>
 <p class="sd-card-text">Understand the system components and communication interfaces.</p>
 </div>
 <a class="sd-stretched-link sd-hide-link-text reference internal" href="architecture/index.html"><span class="doc">System Architecture</span></a></div>
@@ -276,37 +277,40 @@ data-aria-dark="Switch to auto color mode">
 <td><p>15</p></td>
 </tr>
 <tr class="row-odd"><td><p>UHDT Simulator</p></td>
-<td><p>184</p></td>
+<td><p>183</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference external" href="project-development/design-decisions.html">Design Decisions</a></p></td>
+<tr class="row-even"><td><p><a class="reference external" href="project-development/arduplane-integration.html">ArduPlane SITL Integration Development</a></p></td>
+<td><p>794</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="project-development/design-decisions.html">Design Decisions</a></p></td>
 <td><p>15</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference external" href="project-development/environment-design.html">Environment Design</a></p></td>
+<tr class="row-even"><td><p><a class="reference external" href="project-development/environment-design.html">Environment Design</a></p></td>
 <td><p>562</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference external" href="project-development/index.html">Project Development</a></p></td>
+<tr class="row-odd"><td><p><a class="reference external" href="project-development/index.html">Project Development</a></p></td>
 <td><p>116</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference external" href="project-development/project-overview.html">Project Overview</a></p></td>
+<tr class="row-even"><td><p><a class="reference external" href="project-development/project-overview.html">Project Overview</a></p></td>
 <td><p>400</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference external" href="project-development/proposal.html">Development Proposal</a></p></td>
+<tr class="row-odd"><td><p><a class="reference external" href="project-development/proposal.html">Development Proposal</a></p></td>
 <td><p>292</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference external" href="project-development/requirements.html">Requirements</a></p></td>
+<tr class="row-even"><td><p><a class="reference external" href="project-development/requirements.html">Requirements</a></p></td>
 <td><p>14</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference external" href="project-development/simulator-evaluation.html">Simulator Evaluation</a></p></td>
+<tr class="row-odd"><td><p><a class="reference external" href="project-development/simulator-evaluation.html">Simulator Evaluation</a></p></td>
 <td><p>15</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference external" href="reference/index.html">Reference &amp; Resources</a></p></td>
+<tr class="row-even"><td><p><a class="reference external" href="reference/index.html">Reference &amp; Resources</a></p></td>
 <td><p>11</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference external" href="reference/resources.html">Resources</a></p></td>
+<tr class="row-odd"><td><p><a class="reference external" href="reference/resources.html">Resources</a></p></td>
 <td><p>14</p></td>
 </tr>
-<tr class="row-odd"><td><p><strong>Total documentation</strong></p></td>
-<td><p>4,350</p></td>
+<tr class="row-even"><td><p><strong>Total documentation</strong></p></td>
+<td><p>5,143</p></td>
 </tr>
 </tbody>
 </table>
@@ -322,10 +326,10 @@ data-aria-dark="Switch to auto color mode">
 <td><p>562</p></td>
 </tr>
 <tr class="row-odd"><td><p>Jia Jun Li</p></td>
-<td><p>3,359</p></td>
+<td><p>4,153</p></td>
 </tr>
 <tr class="row-even"><td><p>Unattributed</p></td>
-<td><p>429</p></td>
+<td><p>428</p></td>
 </tr>
 </tbody>
 </table>

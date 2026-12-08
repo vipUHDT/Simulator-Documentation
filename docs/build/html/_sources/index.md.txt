@@ -28,7 +28,7 @@ Research, evaluations, requirements, and engineering decisions.
 Install the simulator and run your first test.
 :::
 
-:::{grid-item-card} {octicon}`workflow;1.5em` System Architecture **(WIP)**
+:::{grid-item-card} {octicon}`workflow;1.5em` System Architecture
 :link: architecture/index
 :link-type: doc
 
