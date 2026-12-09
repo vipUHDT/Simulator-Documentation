@@ -2,7 +2,7 @@
 <html lang="en" data-accent-color="blue" data-content_root="../">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Simulator Evaluation - UHDT-Sim 0.1.0 documentation</title><link rel="shortcut icon" href="../_static/Drone.png"/><link rel="index" title="Index" href="../genindex.html" /><link rel="search" title="Search" href="../search.html" /><link rel="next" title="Design Decisions" href="design-decisions.html" /><link rel="prev" title="Requirements" href="requirements.html" /><script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Base Simulator Selection - UHDT-Sim 0.1.0 documentation</title><link rel="shortcut icon" href="../_static/Drone.png"/><link rel="index" title="Index" href="../genindex.html" /><link rel="search" title="Search" href="../search.html" /><link rel="next" title="Design Decisions" href="design-decisions.html" /><link rel="prev" title="Requirements" href="requirements.html" /><script>
     function setColorMode(t){let e=document.documentElement;e.setAttribute("data-color-mode",t);let a=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches,s=t;"auto"===t&&(s=a?"dark":"light"),"light"===s?(e.classList.remove("dark"),e.classList.add("light")):(e.classList.remove("light"),e.classList.add("dark"))}
     setColorMode(localStorage._theme||"auto");
   </script><link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=e1a1ceaf" />
@@ -19,7 +19,7 @@
 }
 </style>
     
-  <meta property="og:type" content="website"/><meta property="og:title" content="Simulator Evaluation"/>
+  <meta property="og:type" content="website"/><meta property="og:title" content="Base Simulator Selection"/>
     <meta name="twitter:card" content="summary"/>
   </head>
 <body><div class="sy-head">
@@ -62,7 +62,7 @@ data-aria-dark="Switch to auto color mode">
 <li class="toctree-l2"><a class="reference internal" href="project-overview.html">Project Overview</a></li>
 <li class="toctree-l2"><a class="reference internal" href="proposal.html">Development Proposal</a></li>
 <li class="toctree-l2"><a class="reference internal" href="requirements.html">Requirements</a></li>
-<li class="toctree-l2 current"><a class="current reference internal" href="#">Simulator Evaluation</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Base Simulator Selection</a></li>
 <li class="toctree-l2"><a class="reference internal" href="design-decisions.html">Design Decisions</a></li>
 <li class="toctree-l2"><a class="reference internal" href="environment-design.html">Environment Design</a></li>
 <li class="toctree-l2"><a class="reference internal" href="arduplane-integration.html">ArduPlane SITL Integration Development</a></li>
@@ -106,7 +106,27 @@ data-aria-dark="Switch to auto color mode">
     <button class="rside-close js-menu xl:hidden" aria-label="Close Table of Contents" type="button" aria-controls="rside" aria-expanded="false">
       <i class="i-lucide close"></i>
     </button>
-    <div class="sy-scrollbar sy-rside-inner px-6 xl:top-16 xl:sticky xl:pl-0 pt-6 pb-4"><div id="ethical-ad-placement" data-ea-publisher="readthedocs"></div></div>
+    <div class="sy-scrollbar sy-rside-inner px-6 xl:top-16 xl:sticky xl:pl-0 pt-6 pb-4"><div class="localtoc"><h3>On this page</h3><ul>
+<li><a class="reference internal" href="#abstract">Abstract</a></li>
+<li><a class="reference internal" href="#introduction">Introduction</a></li>
+<li><a class="reference internal" href="#analysis">Analysis</a><ul>
+<li><a class="reference internal" href="#binary-screening-and-filtering">Binary Screening and Filtering</a></li>
+<li><a class="reference internal" href="#pairwise-comparison-chart-pcc">Pairwise Comparison Chart (PCC)</a></li>
+<li><a class="reference internal" href="#decision-making-matrix-dmm">Decision Making Matrix (DMM)</a></li>
+<li><a class="reference internal" href="#criterion-in-depth">Criterion in Depth</a><ul>
+<li><a class="reference internal" href="#spatial-resolution-fidelity">Spatial Resolution Fidelity</a></li>
+<li><a class="reference internal" href="#perceptual-similarity">Perceptual Similarity</a></li>
+<li><a class="reference internal" href="#apriltag-position-error">AprilTag Position Error</a></li>
+<li><a class="reference internal" href="#minimum-rendering-specs">Minimum Rendering Specs</a></li>
+<li><a class="reference internal" href="#sensor-support">Sensor Support</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><a class="reference internal" href="#results">Results</a></li>
+<li><a class="reference internal" href="#conclusion">Conclusion</a></li>
+</ul>
+</div><div id="ethical-ad-placement" data-ea-publisher="readthedocs"></div></div>
   </aside>
   <div class="rside-overlay js-menu" role="button" aria-label="Close Table of Contents" aria-controls="rside" aria-expanded="false"></div>
   <main class="sy-main w-full max-sm:max-w-full print:pt-6">
@@ -126,7 +146,7 @@ data-aria-dark="Switch to auto color mode">
         <span>/</span>
         <meta itemprop="position" content="2" />
       </li><li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
-        <strong itemprop="name">Simulator Evaluation</strong>
+        <strong itemprop="name">Base Simulator Selection</strong>
         <meta itemprop="position" content="3" />
       </li></ol>
     <div class="xl:hidden ml-1">
@@ -139,13 +159,493 @@ data-aria-dark="Switch to auto color mode">
 </div><div class="flex flex-col break-words justify-between">
       <div class="relative min-w-0 max-w-6xl px-6 pb-6 pt-8 xl:px-12">
   <article class="yue" role="main">
-          <section id="simulator-evaluation">
-<h1>Simulator Evaluation<a class="headerlink" href="#simulator-evaluation" title="Link to this heading">#</a></h1>
-<p class="page-metadata">Author: Unknown  |  Word Count: 15</p>
-<div class="admonition note">
-<p class="admonition-title">Note</p>
-<p>This page is a placeholder. Content will be added as the project progresses.</p>
+          <section class="tex2jax_ignore mathjax_ignore" id="base-simulator-selection">
+<h1>Base Simulator Selection<a class="headerlink" href="#base-simulator-selection" title="Link to this heading">#</a></h1>
+<p class="page-metadata">Author: Connor Nishimoto  |  Word Count: 2,091</p>
+<section id="abstract">
+<h2>Abstract<a class="headerlink" href="#abstract" title="Link to this heading">#</a></h2>
+<p>We evaluated 56 simulation platforms against our feature and performance requirements using a Decision Making Matrix (DMM). Candidates were first screened against pass/fail requirements, which narrowed the field to 13 platforms and then to three finalists: Gazebo + ArduPilot, Project AirSim, and Pegasus Sim. The finalists were then scored on weighted criteria using quantitative benchmarks. Project AirSim achieved the highest weighted score (7.90 out of 10, compared with 4.00 for Gazebo + ArduPilot and 3.83 for Pegasus Sim) and was selected as our simulation platform to help narrow the sim-to-real gap.</p>
+</section>
+<section id="introduction">
+<h2>Introduction<a class="headerlink" href="#introduction" title="Link to this heading">#</a></h2>
+<p>Before development began, we needed to confirm that our simulation platform could support the project’s feature and performance needs. Gazebo was used previously for its easy setup and broad sensor compatibility. While it met our basic needs, its fidelity and performance limited how well results transferred to hardware, so higher-performing alternatives were assessed in order to narrow the sim-to-real gap.</p>
+<p>To make the choice objective, we used a DMM. Each platform was first screened against pass/fail requirements (fixed-wing support, open-source licensing, and custom 3D environments), then scored on weighted criteria (spatial resolution fidelity, perceptual similarity, AprilTag position error, minimum rendering specs, and sensor support) using quantitative benchmarks (MTF50 relative error, LPIPS, AprilTag position RMSE, recommended VRAM, and relevant sensor count). The remainder of this document describes the candidates, the criteria and weights, the test results, and the final selection.</p>
+</section>
+<section id="analysis">
+<h2>Analysis<a class="headerlink" href="#analysis" title="Link to this heading">#</a></h2>
+<section id="binary-screening-and-filtering">
+<h3>Binary Screening and Filtering<a class="headerlink" href="#binary-screening-and-filtering" title="Link to this heading">#</a></h3>
+<p>Each simulator was checked against a set of binary criteria. Each criterion was marked <strong>Yes</strong> (supported out of the box), <strong>Int.</strong> (achievable through integration or plugins), or <strong>No</strong> (not supported). Three criteria were treated as hard requirements, and failing any one of them meant immediate elimination:</p>
+<ol class="arabic simple">
+<li><p><strong>Fixed-wing support:</strong> the platform must model fixed-wing flight dynamics.</p></li>
+<li><p><strong>Open source:</strong> the source code must be available, so the platform can be modified and maintained.</p></li>
+<li><p><strong>Custom 3D environment:</strong> the platform must let us build our own 3D worlds.</p></li>
+</ol>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Screening Outcome</p></th>
+<th class="head"><p>Count</p></th>
+<th class="head"><p>Percentage</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Initially screened</p></td>
+<td><p>56</p></td>
+<td><p>100%</p></td>
+</tr>
+<tr class="row-odd"><td><p>Eliminated: no fixed-wing support</p></td>
+<td><p>35</p></td>
+<td><p>62.5%</p></td>
+</tr>
+<tr class="row-even"><td><p>Eliminated: not open source</p></td>
+<td><p>6</p></td>
+<td><p>10.7%</p></td>
+</tr>
+<tr class="row-odd"><td><p>Eliminated: no custom 3D environment</p></td>
+<td><p>2</p></td>
+<td><p>3.6%</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Total eliminated</strong></p></td>
+<td><p><strong>43</strong></p></td>
+<td><p><strong>76.8%</strong></p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Passed screening</strong></p></td>
+<td><p><strong>13</strong></p></td>
+<td><p><strong>23.2%</strong></p></td>
+</tr>
+</tbody>
+</table>
 </div>
+<p>The remaining simulators were then ranked by how many criteria they supported out of the box. The table below shows the top 10. The score is the number of <strong>Yes</strong> results across all ten binary criteria.</p>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Simulator</p></th>
+<th class="head"><p>Fixed-Wing</p></th>
+<th class="head"><p>Open Source</p></th>
+<th class="head"><p>Custom 3D Env.</p></th>
+<th class="head"><p>Camera</p></th>
+<th class="head"><p>LiDAR</p></th>
+<th class="head"><p>Wind</p></th>
+<th class="head"><p>ArduPilot</p></th>
+<th class="head"><p>ROS 2</p></th>
+<th class="head"><p>Multi-UAV</p></th>
+<th class="head"><p>Actively Maintained</p></th>
+<th class="head"><p>Score</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>Gazebo + ArduPilot</strong></p></td>
+<td><p>Yes</p></td>
+<td><p>Yes</p></td>
+<td><p>Yes</p></td>
+<td><p>Yes</p></td>
+<td><p>Yes</p></td>
+<td><p>Yes</p></td>
+<td><p>Yes</p></td>
+<td><p>Yes</p></td>
+<td><p>Yes</p></td>
+<td><p>Yes</p></td>
+<td><p>10</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Project AirSim</strong></p></td>
+<td><p>Yes</p></td>
+<td><p>Yes</p></td>
+<td><p>Yes</p></td>
+<td><p>Yes</p></td>
+<td><p>Yes</p></td>
+<td><p>Yes</p></td>
+<td><p>Yes</p></td>
+<td><p>Yes</p></td>
+<td><p>Yes</p></td>
+<td><p>Yes</p></td>
+<td><p>10</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Pegasus Sim</strong></p></td>
+<td><p>Yes</p></td>
+<td><p>Yes</p></td>
+<td><p>Yes</p></td>
+<td><p>Yes</p></td>
+<td><p>Yes</p></td>
+<td><p>Yes</p></td>
+<td><p>Yes</p></td>
+<td><p>Yes</p></td>
+<td><p>Yes</p></td>
+<td><p>Yes</p></td>
+<td><p>10</p></td>
+</tr>
+<tr class="row-odd"><td><p>Cosys-AirSim</p></td>
+<td><p>Int.</p></td>
+<td><p>Yes</p></td>
+<td><p>Yes</p></td>
+<td><p>Yes</p></td>
+<td><p>Yes</p></td>
+<td><p>Yes</p></td>
+<td><p>Yes</p></td>
+<td><p>Yes</p></td>
+<td><p>Yes</p></td>
+<td><p>Unclear</p></td>
+<td><p>8</p></td>
+</tr>
+<tr class="row-even"><td><p>Colosseum (AirSim fork)</p></td>
+<td><p>Int.</p></td>
+<td><p>Yes</p></td>
+<td><p>Yes</p></td>
+<td><p>Yes</p></td>
+<td><p>Yes</p></td>
+<td><p>Yes</p></td>
+<td><p>Int.</p></td>
+<td><p>Yes</p></td>
+<td><p>Yes</p></td>
+<td><p>No (archived 2026)</p></td>
+<td><p>7</p></td>
+</tr>
+<tr class="row-odd"><td><p>FlightGear</p></td>
+<td><p>Yes</p></td>
+<td><p>Yes</p></td>
+<td><p>Yes</p></td>
+<td><p>Yes</p></td>
+<td><p>Int.</p></td>
+<td><p>Yes</p></td>
+<td><p>Int.</p></td>
+<td><p>Int.</p></td>
+<td><p>Int.</p></td>
+<td><p>Yes</p></td>
+<td><p>6</p></td>
+</tr>
+<tr class="row-even"><td><p>PyFlyt</p></td>
+<td><p>Yes</p></td>
+<td><p>Yes</p></td>
+<td><p>Yes</p></td>
+<td><p>Yes</p></td>
+<td><p>Int.</p></td>
+<td><p>Yes</p></td>
+<td><p>Int.</p></td>
+<td><p>Int.</p></td>
+<td><p>Int.</p></td>
+<td><p>Yes</p></td>
+<td><p>6</p></td>
+</tr>
+<tr class="row-odd"><td><p>Unreal Engine + Custom</p></td>
+<td><p>Int.</p></td>
+<td><p>Yes</p></td>
+<td><p>Yes</p></td>
+<td><p>Yes</p></td>
+<td><p>Yes</p></td>
+<td><p>Yes</p></td>
+<td><p>Int.</p></td>
+<td><p>Int.</p></td>
+<td><p>Int.</p></td>
+<td><p>N/A (custom build)</p></td>
+<td><p>5</p></td>
+</tr>
+<tr class="row-even"><td><p>Unity + Custom</p></td>
+<td><p>Int.</p></td>
+<td><p>Yes</p></td>
+<td><p>Yes</p></td>
+<td><p>Yes</p></td>
+<td><p>Yes</p></td>
+<td><p>Yes</p></td>
+<td><p>Int.</p></td>
+<td><p>Int.</p></td>
+<td><p>Int.</p></td>
+<td><p>N/A (custom build)</p></td>
+<td><p>5</p></td>
+</tr>
+<tr class="row-odd"><td><p>CRRCSim</p></td>
+<td><p>Yes</p></td>
+<td><p>Yes</p></td>
+<td><p>Yes</p></td>
+<td><p>Int.</p></td>
+<td><p>Int.</p></td>
+<td><p>Yes</p></td>
+<td><p>Yes</p></td>
+<td><p>Int.</p></td>
+<td><p>Int.</p></td>
+<td><p>No (inactive since 2018)</p></td>
+<td><p>5</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><em>Bold rows are the three finalists carried forward to weighted scoring.</em></p>
+<p>Based on these results, three candidates stood out: Gazebo + ArduPilot, Project AirSim, and Pegasus Sim. The goal was to build on an existing platform rather than duplicate work, then tailor it to our specific needs. This minimizes project overhead and gets our simulation environment running quickly while still maximizing accuracy and quality.</p>
+</section>
+<section id="pairwise-comparison-chart-pcc">
+<h3>Pairwise Comparison Chart (PCC)<a class="headerlink" href="#pairwise-comparison-chart-pcc" title="Link to this heading">#</a></h3>
+<p>Once the candidates were filtered down, a new set of criteria was defined for further evaluation, and a PCC was used to set the DMM weight for each one. Each criterion (row) was compared against every other criterion (column): a <strong>1</strong> means the row criterion is equal to or more important than the column criterion, and a <strong>0</strong> means it is less important. Each row’s total was divided by the overall total (15) to get its weight. From most to least important, the criteria are: spatial resolution fidelity, perceptual similarity, AprilTag position error, minimum rendering specs, and sensor support. This ranking reflects our overall philosophy of prioritizing accuracy while deprioritizing more marginal features.</p>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Criterion</p></th>
+<th class="head"><p>Spatial Resolution Fidelity</p></th>
+<th class="head"><p>Perceptual Similarity</p></th>
+<th class="head"><p>AprilTag Position Error</p></th>
+<th class="head"><p>Minimum Rendering Specs</p></th>
+<th class="head"><p>Sensor Support</p></th>
+<th class="head"><p>Total</p></th>
+<th class="head"><p>Weight (0-1)</p></th>
+<th class="head"><p>Weight (0-10)</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>Spatial Resolution Fidelity</strong></p></td>
+<td><p>1</p></td>
+<td><p>1</p></td>
+<td><p>1</p></td>
+<td><p>1</p></td>
+<td><p>1</p></td>
+<td><p>5</p></td>
+<td><p>0.33</p></td>
+<td><p>3.33</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Perceptual Similarity</strong></p></td>
+<td><p>0</p></td>
+<td><p>1</p></td>
+<td><p>1</p></td>
+<td><p>1</p></td>
+<td><p>1</p></td>
+<td><p>4</p></td>
+<td><p>0.27</p></td>
+<td><p>2.67</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>AprilTag Position Error</strong></p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>1</p></td>
+<td><p>1</p></td>
+<td><p>1</p></td>
+<td><p>3</p></td>
+<td><p>0.20</p></td>
+<td><p>2.00</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Minimum Rendering Specs</strong></p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>1</p></td>
+<td><p>1</p></td>
+<td><p>2</p></td>
+<td><p>0.13</p></td>
+<td><p>1.33</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Sensor Support</strong></p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>1</p></td>
+<td><p>1</p></td>
+<td><p>0.07</p></td>
+<td><p>0.67</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Total</strong></p></td>
+<td><p><strong>1</strong></p></td>
+<td><p><strong>2</strong></p></td>
+<td><p><strong>3</strong></p></td>
+<td><p><strong>4</strong></p></td>
+<td><p><strong>5</strong></p></td>
+<td><p><strong>15</strong></p></td>
+<td><p><strong>1.00</strong></p></td>
+<td><p><strong>10.00</strong></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="decision-making-matrix-dmm">
+<h3>Decision Making Matrix (DMM)<a class="headerlink" href="#decision-making-matrix-dmm" title="Link to this heading">#</a></h3>
+<p>Now that the weights are calculated, the simulators were each measured against the five weighted criteria. Each criterion was given a measurable parameter:</p>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Criterion</p></th>
+<th class="head"><p>Parameter</p></th>
+<th class="head"><p>Better when</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Spatial Resolution Fidelity</p></td>
+<td><p>MTF50 relative error (%)</p></td>
+<td><p>Lower</p></td>
+</tr>
+<tr class="row-odd"><td><p>Perceptual Similarity</p></td>
+<td><p>LPIPS (0-1)</p></td>
+<td><p>Lower</p></td>
+</tr>
+<tr class="row-even"><td><p>AprilTag Position Error</p></td>
+<td><p>RMSE (meters)</p></td>
+<td><p>Lower</p></td>
+</tr>
+<tr class="row-odd"><td><p>Minimum Rendering Specs</p></td>
+<td><p>Recommended VRAM (GB)</p></td>
+<td><p>Lower</p></td>
+</tr>
+<tr class="row-even"><td><p>Sensor Support</p></td>
+<td><p>Count of relevant sensors (#)</p></td>
+<td><p>Higher</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>For each criterion, the measured magnitudes were converted to a 0-10 score: the best-performing simulator scored 10, the worst scored 0, and the one in between was scaled linearly. Each score was then multiplied by the criterion’s weight (0-1) from the PCC to get its value, and the values were summed into a total out of 10.</p>
+</section>
+<section id="criterion-in-depth">
+<h3>Criterion in Depth<a class="headerlink" href="#criterion-in-depth" title="Link to this heading">#</a></h3>
+<p>Each criterion was tested by recreating the same physical setup in each of the three simulators and comparing the results against real-world captures. The tests are described below in order of weight.</p>
+<section id="spatial-resolution-fidelity">
+<h4>Spatial Resolution Fidelity<a class="headerlink" href="#spatial-resolution-fidelity" title="Link to this heading">#</a></h4>
+<p>For the spatial resolution fidelity test, the ISO 12233 resolution chart shown below was captured at 1 m in each simulation environment and in real life, and image sharpness was measured using the Modulation Transfer Function at 50% contrast (MTF50). Pixel intensity values across high-contrast edges were modeled to obtain the edge spread function, which represents the change in brightness across an edge, with its slope indicating sharpness. The edge spread function was differentiated to obtain the line spread function, which was then Fourier transformed to calculate the MTF. Per common convention, the value at 50% contrast was extracted as the overall measure of image sharpness. A higher MTF50 indicates a sharper transition from black to white and therefore greater spatial resolution. Because the goal is to match reality rather than to be as sharp as possible, each simulator’s MTF50 was compared against the real-world MTF50 as a relative error (the absolute difference divided by the real-world value), with a lower error indicating a closer match. This metric quantifies how accurately the simulation reproduces high-contrast objects.</p>
+<p><img alt="ISO 12233 resolution test chart captured in real life" src="../_images/iso12233-resolution-chart.png" /></p>
+<p><img alt="Fitted edge region of interest, edge spread function, and MTF curve with MTF50 = 0.1077 cycles/pixel" src="../_images/mtf50-esf-plots.png" /></p>
+</section>
+<section id="perceptual-similarity">
+<h4>Perceptual Similarity<a class="headerlink" href="#perceptual-similarity" title="Link to this heading">#</a></h4>
+<p>For the perceptual similarity test, the same chart and images from the spatial resolution fidelity test were used. The images were analyzed using three different neural networks (AlexNet, VGG16, and SqueezeNet) that extract visual features such as texture, lighting, edges, and pose to calculate the Learned Perceptual Image Patch Similarity (LPIPS) score. The scores from the three networks were averaged to reduce dependence on any single network’s feature set. A lower LPIPS score indicates higher perceptual similarity. While MTF50 isolates sharpness, LPIPS captures how similar the overall scene looks to a human observer, quantifying how well the simulation reproduces the appearance of the real world as a whole.</p>
+</section>
+<section id="apriltag-position-error">
+<h4>AprilTag Position Error<a class="headerlink" href="#apriltag-position-error" title="Link to this heading">#</a></h4>
+<p>AprilTag position error was tested by capturing 30 images at each 1 m interval from 1 to 12 m. AprilTag detection used OpenCV’s implementation to identify the four corners of the marker, and position was estimated using the Infinitesimal Plane-Based Pose Estimation (IPPE) algorithm. These algorithms were selected because OpenCV is a widely adopted library with established AprilTag support. The Root Mean Squared Error (RMSE) was calculated using the equation below. RMSE measures the overall discrepancy between the simulated values and the real-world distances.</p>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[\mathrm{RMSE}_{\mathrm{LOO}} = \sqrt{\frac{1}{n}\sum_{i=1}^{n}\left(e_i^{\mathrm{LOO}}\right)^2}\]</div>
+</div>
+<p>For visualization, leave-one-out (LOO) normalization, shown below, was used to align the simulated values with the real-world values for direct comparison. Here, <span class="math notranslate nohighlight">\(y_i\)</span> is the real-world distance, <span class="math notranslate nohighlight">\(x_i\)</span> is the simulated distance, <span class="math notranslate nohighlight">\(\alpha\)</span> and <span class="math notranslate nohighlight">\(\beta\)</span> are the calibration slope and offset, and <span class="math notranslate nohighlight">\(h_i\)</span> is the leverage of point <span class="math notranslate nohighlight">\(i\)</span>.</p>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[e_i^{\mathrm{LOO}} = \frac{e_i}{1 - h_i} = \frac{y_i - (\alpha x_i + \beta)}{1 - \frac{1}{n} - \frac{(x_i - \bar{x})^2}{\sum_{j=1}^{n}(x_j - \bar{x})^2}}\]</div>
+</div>
+<p>A lower RMSE indicates that the simulated camera and rendering pipeline produce pose estimates closer to those of the real hardware. This metric quantifies how reliably vision-based localization developed in simulation will transfer to the real system.</p>
+<figure class="align-default" id="id1">
+<img alt="AprilTag fidelity gap after calibration: real minus calibrated simulated distance versus ground truth for Isaac, AirSim, and Gazebo" src="../_images/apriltag-fidelity-gap.png" />
+<figcaption>
+<p><span class="caption-text">AprilTag fidelity gap after calibration. “Isaac” in the legend refers to Pegasus Sim, which runs on NVIDIA Isaac Sim.</span><a class="headerlink" href="#id1" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+</section>
+<section id="minimum-rendering-specs">
+<h4>Minimum Rendering Specs<a class="headerlink" href="#minimum-rendering-specs" title="Link to this heading">#</a></h4>
+<p>For the minimum rendering specs criterion, the recommended video memory (VRAM) for each simulator was taken from its official documentation. VRAM was selected as the parameter because rendering is the primary hardware bottleneck for all three platforms, and it directly determines which development machines can run the simulation. A lower VRAM requirement indicates that the simulator can run on a wider range of hardware, lowering the cost and setup burden for each developer. This metric quantifies how accessible the simulator is across the team.</p>
+</section>
+<section id="sensor-support">
+<h4>Sensor Support<a class="headerlink" href="#sensor-support" title="Link to this heading">#</a></h4>
+<p>For the sensor support criterion, the number of sensors relevant to our mission that each simulator supports out of the box was counted. Sensors were only counted if they were natively supported without third-party plugins or custom integration. A higher count indicates broader built-in support and less development work to model the full vehicle. This criterion was weighted lowest because missing sensors can be added through integration, whereas fidelity limitations are inherent to the simulator’s rendering engine. This metric quantifies how much of the vehicle’s sensor suite the simulator can represent without additional development.</p>
+</section>
+</section>
+</section>
+<section id="results">
+<h2>Results<a class="headerlink" href="#results" title="Link to this heading">#</a></h2>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Criterion</p></th>
+<th class="head"><p>Weight (0-1)</p></th>
+<th class="head"><p>Parameter</p></th>
+<th class="head"><p>Gazebo + ArduPilot Magnitude</p></th>
+<th class="head"><p>Gazebo + ArduPilot Score (0-10)</p></th>
+<th class="head"><p>Gazebo + ArduPilot Value</p></th>
+<th class="head"><p>Project AirSim Magnitude</p></th>
+<th class="head"><p>Project AirSim Score (0-10)</p></th>
+<th class="head"><p>Project AirSim Value</p></th>
+<th class="head"><p>Pegasus Sim Magnitude</p></th>
+<th class="head"><p>Pegasus Sim Score (0-10)</p></th>
+<th class="head"><p>Pegasus Sim Value</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>Spatial Resolution Fidelity</strong></p></td>
+<td><p>0.33</p></td>
+<td><p>MTF50 Relative Error (%)</p></td>
+<td><p>127.03</p></td>
+<td><p>0.00</p></td>
+<td><p>0.00</p></td>
+<td><p>54.29</p></td>
+<td><p>7.95</p></td>
+<td><p>2.65</p></td>
+<td><p>35.50</p></td>
+<td><p>10.00</p></td>
+<td><p>3.33</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Perceptual Similarity</strong></p></td>
+<td><p>0.27</p></td>
+<td><p>LPIPS (0-1)</p></td>
+<td><p>0.297384</p></td>
+<td><p>0.00</p></td>
+<td><p>0.00</p></td>
+<td><p>0.149593</p></td>
+<td><p>10.00</p></td>
+<td><p>2.67</p></td>
+<td><p>0.269866</p></td>
+<td><p>1.86</p></td>
+<td><p>0.50</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>AprilTag Position Error</strong></p></td>
+<td><p>0.20</p></td>
+<td><p>RMSE (meters)</p></td>
+<td><p>0.0241</p></td>
+<td><p>10.00</p></td>
+<td><p>2.00</p></td>
+<td><p>0.0340</p></td>
+<td><p>6.50</p></td>
+<td><p>1.30</p></td>
+<td><p>0.0524</p></td>
+<td><p>0.00</p></td>
+<td><p>0.00</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Minimum Rendering Specs</strong></p></td>
+<td><p>0.13</p></td>
+<td><p>VRAM (GB)</p></td>
+<td><p>6</p></td>
+<td><p>10.00</p></td>
+<td><p>1.33</p></td>
+<td><p>8</p></td>
+<td><p>8.00</p></td>
+<td><p>1.07</p></td>
+<td><p>16</p></td>
+<td><p>0.00</p></td>
+<td><p>0.00</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Sensor Support</strong></p></td>
+<td><p>0.07</p></td>
+<td><p>Count (#)</p></td>
+<td><p>12</p></td>
+<td><p>10.00</p></td>
+<td><p>0.67</p></td>
+<td><p>8</p></td>
+<td><p>3.33</p></td>
+<td><p>0.22</p></td>
+<td><p>6</p></td>
+<td><p>0.00</p></td>
+<td><p>0.00</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Total</strong></p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p><strong>4.00</strong></p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p><strong>7.90</strong></p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p><strong>3.83</strong></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Project AirSim scored highest with a total of <strong>7.90</strong>, nearly double Gazebo + ArduPilot (<strong>4.00</strong>) and Pegasus Sim (<strong>3.83</strong>).</p>
+<ul class="simple">
+<li><p><strong>Project AirSim</strong> was the most consistent performer. It had the best perceptual similarity (LPIPS 0.150) and ranked second on every other criterion, so it never scored 0.</p></li>
+<li><p><strong>Gazebo + ArduPilot</strong> had the lowest AprilTag position error (0.0241 m), the lowest VRAM requirement (6 GB), and the most relevant sensors (12). However, it scored 0 on both image-fidelity criteria, which together carry 60% of the weight.</p></li>
+<li><p><strong>Pegasus Sim</strong> had the best spatial resolution fidelity (35.50% MTF50 error) but scored poorly elsewhere, with the highest AprilTag error (0.0524 m), the highest VRAM requirement (16 GB), and the fewest relevant sensors (6).</p></li>
+</ul>
+</section>
+<section id="conclusion">
+<h2>Conclusion<a class="headerlink" href="#conclusion" title="Link to this heading">#</a></h2>
+<p>Overall, Project AirSim performed consistently well across all of the tests. One caveat is that most of the tests have inherent error, both from real-world discrepancies and because no single scene file could be shared across all of the simulators. The environments were built to be as identical as possible, but each simulator stores and generates its worlds differently, so the comparison cannot be perfect. In addition, all three finalists are capable platforms that, with enough work, could meet our mission goals. In the end, we chose Project AirSim because of its strong DMM performance, developer tools, and visual user experience.</p>
+</section>
 </section>
 
         </article><button class="back-to-top" type="button">
@@ -192,5 +692,7 @@ data-aria-dark="Switch to auto color mode">
       <script src="../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
-      <script src="../_static/shibuya.js?v=50760d75"></script></body>
+      <script src="../_static/shibuya.js?v=50760d75"></script>
+      <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script></body>
 </html>
