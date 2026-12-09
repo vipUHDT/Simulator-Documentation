@@ -74,6 +74,47 @@ Now that the weights are calculated, the simulators were each measured against t
 
 For each criterion, the measured magnitudes were converted to a 0-10 score: the best-performing simulator scored 10, the worst scored 0, and the one in between was scaled linearly. Each score was then multiplied by the criterion's weight (0-1) from the PCC to get its value, and the values were summed into a total out of 10.
 
+### Criterion in Depth
+Each criterion was tested by recreating the same physical setup in each of the three simulators and comparing the results against real-world captures. The tests are described below in order of weight.
+
+#### Spatial Resolution Fidelity
+For the spatial resolution fidelity test, the ISO 12233 resolution chart shown below was captured at 1 m in each simulation environment and in real life, and image sharpness was measured using the Modulation Transfer Function at 50% contrast (MTF50). Pixel intensity values across high-contrast edges were modeled to obtain the edge spread function, which represents the change in brightness across an edge, with its slope indicating sharpness. The edge spread function was differentiated to obtain the line spread function, which was then Fourier transformed to calculate the MTF. Per common convention, the value at 50% contrast was extracted as the overall measure of image sharpness. A higher MTF50 indicates a sharper transition from black to white and therefore greater spatial resolution. Because the goal is to match reality rather than to be as sharp as possible, each simulator's MTF50 was compared against the real-world MTF50 as a relative error (the absolute difference divided by the real-world value), with a lower error indicating a closer match. This metric quantifies how accurately the simulation reproduces high-contrast objects.
+
+![ISO 12233 resolution test chart captured in real life](../_static/iso12233-resolution-chart.png)
+
+![Fitted edge region of interest, edge spread function, and MTF curve with MTF50 = 0.1077 cycles/pixel](../_static/mtf50-esf-plots.png)
+
+#### Perceptual Similarity
+For the perceptual similarity test, the same chart and images from the spatial resolution fidelity test were used. The images were analyzed using three different neural networks (AlexNet, VGG16, and SqueezeNet) that extract visual features such as texture, lighting, edges, and pose to calculate the Learned Perceptual Image Patch Similarity (LPIPS) score. The scores from the three networks were averaged to reduce dependence on any single network's feature set. A lower LPIPS score indicates higher perceptual similarity. While MTF50 isolates sharpness, LPIPS captures how similar the overall scene looks to a human observer, quantifying how well the simulation reproduces the appearance of the real world as a whole.
+
+#### AprilTag Position Error
+AprilTag position error was tested by capturing 30 images at each 1 m interval from 1 to 12 m. AprilTag detection used OpenCV's implementation to identify the four corners of the marker, and position was estimated using the Infinitesimal Plane-Based Pose Estimation (IPPE) algorithm. These algorithms were selected because OpenCV is a widely adopted library with established AprilTag support. The Root Mean Squared Error (RMSE) was calculated using the equation below. RMSE measures the overall discrepancy between the simulated values and the real-world distances.
+
+$$
+\mathrm{RMSE}_{\mathrm{LOO}} = \sqrt{\frac{1}{n}\sum_{i=1}^{n}\left(e_i^{\mathrm{LOO}}\right)^2}
+$$
+
+For visualization, leave-one-out (LOO) normalization, shown below, was used to align the simulated values with the real-world values for direct comparison. Here, $y_i$ is the real-world distance, $x_i$ is the simulated distance, $\alpha$ and $\beta$ are the calibration slope and offset, and $h_i$ is the leverage of point $i$.
+
+$$
+e_i^{\mathrm{LOO}} = \frac{e_i}{1 - h_i} = \frac{y_i - (\alpha x_i + \beta)}{1 - \frac{1}{n} - \frac{(x_i - \bar{x})^2}{\sum_{j=1}^{n}(x_j - \bar{x})^2}}
+$$
+
+A lower RMSE indicates that the simulated camera and rendering pipeline produce pose estimates closer to those of the real hardware. This metric quantifies how reliably vision-based localization developed in simulation will transfer to the real system.
+
+```{figure} ../_static/apriltag-fidelity-gap.png
+:alt: AprilTag fidelity gap after calibration: real minus calibrated simulated distance versus ground truth for Isaac, AirSim, and Gazebo
+
+AprilTag fidelity gap after calibration. "Isaac" in the legend refers to Pegasus Sim, which runs on NVIDIA Isaac Sim.
+```
+
+#### Minimum Rendering Specs
+For the minimum rendering specs criterion, the recommended video memory (VRAM) for each simulator was taken from its official documentation. VRAM was selected as the parameter because rendering is the primary hardware bottleneck for all three platforms, and it directly determines which development machines can run the simulation. A lower VRAM requirement indicates that the simulator can run on a wider range of hardware, lowering the cost and setup burden for each developer. This metric quantifies how accessible the simulator is across the team.
+
+#### Sensor Support
+For the sensor support criterion, the number of sensors relevant to our mission that each simulator supports out of the box was counted. Sensors were only counted if they were natively supported without third-party plugins or custom integration. A higher count indicates broader built-in support and less development work to model the full vehicle. This criterion was weighted lowest because missing sensors can be added through integration, whereas fidelity limitations are inherent to the simulator's rendering engine. This metric quantifies how much of the vehicle's sensor suite the simulator can represent without additional development.
+
+## Results
 | Criterion | Weight (0-1) | Parameter | Gazebo + ArduPilot Magnitude | Gazebo + ArduPilot Score (0-10) | Gazebo + ArduPilot Value | Project AirSim Magnitude | Project AirSim Score (0-10) | Project AirSim Value | Pegasus Sim Magnitude | Pegasus Sim Score (0-10) | Pegasus Sim Value |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | **Spatial Resolution Fidelity** | 0.33 | MTF50 Relative Error (%) | 127.03 | 0.00 | 0.00 | 54.29 | 7.95 | 2.65 | 35.50 | 10.00 | 3.33 |
@@ -83,7 +124,6 @@ For each criterion, the measured magnitudes were converted to a 0-10 score: the 
 | **Sensor Support** | 0.07 | Count (#) | 12 | 10.00 | 0.67 | 8 | 3.33 | 0.22 | 6 | 0.00 | 0.00 |
 | **Total** | | | | | **4.00** | | | **7.90** | | | **3.83** |
 
-## Results
 Project AirSim scored highest with a total of **7.90**, nearly double Gazebo + ArduPilot (**4.00**) and Pegasus Sim (**3.83**).
 
 - **Project AirSim** was the most consistent performer. It had the best perceptual similarity (LPIPS 0.150) and ranked second on every other criterion, so it never scored 0.
