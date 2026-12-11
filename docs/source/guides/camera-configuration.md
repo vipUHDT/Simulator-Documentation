@@ -20,6 +20,12 @@ For starting the simulator and viewing the camera, see [Running the Simulator on
 | FFVBT script receiving the images | Planned |
 
 ## 2. Design decisions
+:::{figure} ../_static/simulated-camera-pipeline.png
+:alt: Simulated camera pipeline from the simulated camera in Project AirSim through the ROS 2 bridge and a ROS 2 topic to RViz
+:width: 90%
+
+Simulated camera data flow from Project AirSim to RViz.
+:::
 
 ### Reference camera
 
