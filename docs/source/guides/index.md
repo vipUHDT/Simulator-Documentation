@@ -7,8 +7,10 @@ Step-by-step guides for using the simulator.
 :caption: Guides
 
 usage
+running-the-simulator
 running-simulations
 vehicle-configuraion
+camera-configuration
 sensors-data
 examples
 ```
