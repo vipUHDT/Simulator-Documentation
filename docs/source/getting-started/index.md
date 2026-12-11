@@ -7,7 +7,7 @@ Set up the simulator and run your first simulation.
 :caption: Getting Started
 
 prerequisites
-installation
+simulator-installation
 quick-start
 troubleshooting
 ```
