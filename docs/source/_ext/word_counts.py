@@ -17,29 +17,47 @@ class WordCounts(SphinxDirective):
         ]
 
 
+# Nodes whose text is code, math or markup rather than prose.
+# Anything inside one of these is left out of the word count.
+EXCLUDED_NODES = (
+    nodes.literal_block,   # fenced code blocks
+    nodes.literal,         # inline `code`
+    nodes.doctest_block,
+    nodes.math,            # inline $math$
+    nodes.math_block,      # $$ display math $$
+    nodes.raw,
+    nodes.comment,
+)
+
+WORD_PATTERN = re.compile(r"\b\w+(?:['’-]\w+)*\b")
+
+
+def is_excluded(node):
+    """Return True if the node sits inside code, math or markup."""
+
+    parent = node.parent
+
+    while parent is not None:
+        if isinstance(parent, EXCLUDED_NODES):
+            return True
+        # Skip the "Author | Word Count" line added to each page.
+        if "page-metadata" in parent.get("classes", []):
+            return True
+        parent = parent.parent
+
+    return False
+
+
 def count_words(doctree):
-    """Count rendered text, excluding code blocks."""
+    """Count rendered prose, excluding code, math and markup."""
 
-    words = []
-
-    for node in doctree.findall(nodes.Text):
-        parent = node.parent
-        skip = False
-
-        while parent is not None:
-            if isinstance(parent, (nodes.literal_block, nodes.raw)):
-                skip = True
-                break
-            parent = parent.parent
-
-        if not skip:
-            words.append(str(node))
-
-    text = " ".join(words)
-
-    return len(
-        re.findall(r"\b[\w]+(?:['’-][\w]+)*\b", text)
+    text = " ".join(
+        str(node)
+        for node in doctree.findall(nodes.Text)
+        if not is_excluded(node)
     )
+
+    return len(WORD_PATTERN.findall(text))
 
 
 def get_page_authors(app, docname):
