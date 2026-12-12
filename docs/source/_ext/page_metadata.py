@@ -1,9 +1,9 @@
 
-import re
-
 from docutils import nodes
 
 from sphinx.util import logging
+
+from word_counts import count_words
 
 logger = logging.getLogger(__name__)
 
@@ -22,29 +22,8 @@ def add_page_metadata(app, doctree, docname):
     if isinstance(author, list):
         author = ", ".join(str(name) for name in author)
 
-    # Count words from the document content.
-    excluded = (
-        nodes.literal_block,
-        nodes.literal,
-        nodes.raw,
-        nodes.comment,
-    )
-
-    words = []
-
-    for text_node in doctree.findall(nodes.Text):
-        parent = text_node.parent
-
-        while parent is not None:
-            if isinstance(parent, excluded):
-                break
-            parent = parent.parent
-        else:
-            words.extend(
-                re.findall(r"\b[\w'-]+\b", str(text_node))
-            )
-
-    word_count = len(words)
+    # Count words, skipping code, math and markup (shared rule).
+    word_count = count_words(doctree)
 
     # Create the author and word-count paragraph.
     metadata_node = nodes.paragraph(

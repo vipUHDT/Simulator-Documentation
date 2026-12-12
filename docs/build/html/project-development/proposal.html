@@ -70,7 +70,7 @@ data-aria-dark="Switch to auto color mode">
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../getting-started/index.html">Getting Started</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="../getting-started/prerequisites.html">Prerequisites</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../getting-started/installation.html">Installation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../getting-started/simulator-installation.html">Simulator Installation</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../getting-started/quick-start.html">Quick Start</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../getting-started/troubleshooting.html">Troubleshooting</a></li>
 </ul>
@@ -84,13 +84,18 @@ data-aria-dark="Switch to auto color mode">
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../guides/index.html">Guides</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="../guides/usage.html">Usage Guide</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guides/running-the-simulator.html">Running the Simulator on the Lab Computer</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../guides/running-simulations.html">Running Simulations</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../guides/vehicle-configuraion.html">Vehicle Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../guides/camera-configuration.html">Simulated Camera Configuration</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../guides/sensors-data.html">Sensors &amp; Data</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../guides/examples.html">Examples</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="../developer/index.html">Developer Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../developer/index.html">Developer Guide</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../developer/jsbsim.html">JSBSim FLight Dynamics and Aircraft Modeling</a></li>
+</ul>
+</li>
 <li class="toctree-l1"><a class="reference internal" href="../reference/index.html">Reference &amp; Resources</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="../reference/resources.html">Resources</a></li>
 </ul>
@@ -147,7 +152,7 @@ data-aria-dark="Switch to auto color mode">
   <article class="yue" role="main">
           <section class="tex2jax_ignore mathjax_ignore" id="development-proposal">
 <h1>Development Proposal<a class="headerlink" href="#development-proposal" title="Link to this heading">#</a></h1>
-<p class="page-metadata">Author: Jia Jun Li  |  Word Count: 293</p>
+<p class="page-metadata">Author: Jia Jun Li  |  Word Count: 292</p>
 <section id="proposed-approach">
 <h2>Proposed Approach<a class="headerlink" href="#proposed-approach" title="Link to this heading">#</a></h2>
 <p>The UAV-E Simulator will integrate an existing simulation stack to support <strong>vision-based fixed-wing formation flight</strong>. Simulator selection will be driven by the ability to run multiple aircraft, generate usable camera imagery of other vehicles, interface with perception and flight-control software, and represent the dynamics and environmental effects relevant to formation keeping.
